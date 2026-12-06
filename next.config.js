@@ -1,12 +1,17 @@
+const basePath = '/gallery';
+
 module.exports = {
   // Served at blumblumblum.com/gallery via a CloudFront behavior that
   // proxies /gallery* to this app's Vercel deployment.
-  basePath: '/gallery',
+  basePath,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
   async redirects() {
     return [
       {
         source: '/',
-        destination: '/gallery',
+        destination: basePath,
         basePath: false,
         permanent: false,
       },

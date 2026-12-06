@@ -12,7 +12,7 @@ import {
 import imageCompression from 'browser-image-compression';
 import cloudinary from '../utils/cloudinary';
 import { GetServerSideProps } from 'next';
-import { useRouter } from 'next/router';
+import { apiUrl } from '../utils/apiUrl';
 
 interface UploadingFile {
   file: File;
@@ -85,7 +85,6 @@ export default function AdminPage({ initialImages = [] }: AdminPageProps) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [error, setError] = useState('');
   const clearQueueTimeoutRef = useRef<NodeJS.Timeout>();
-  const router = useRouter();
 
   // Check authentication status on mount
   useEffect(() => {
@@ -120,7 +119,7 @@ export default function AdminPage({ initialImages = [] }: AdminPageProps) {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const response = await fetch(`${router.basePath}/api/admin-auth`, {
+      const response = await fetch(apiUrl('/api/admin-auth'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -187,7 +186,7 @@ export default function AdminPage({ initialImages = [] }: AdminPageProps) {
     
     setIsDeleting(publicId);
     try {
-      const response = await fetch(`${router.basePath}/api/delete?public_id=${encodeURIComponent(publicId)}`, {
+      const response = await fetch(apiUrl(`/api/delete?public_id=${encodeURIComponent(publicId)}`), {
         method: 'DELETE',
       });
 
@@ -249,7 +248,7 @@ export default function AdminPage({ initialImages = [] }: AdminPageProps) {
         formData.append('file', fileToUpload);
 
         try {
-          const response = await fetch(`${router.basePath}/api/upload`, {
+          const response = await fetch(apiUrl('/api/upload'), {
             method: 'POST',
             body: formData,
           });
