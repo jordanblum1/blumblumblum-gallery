@@ -1,24 +1,13 @@
 // @vitest-environment jsdom
 // Regression test for the /gallery basePath bug: fetch('/api/…') ignores
 // basePath, so admin API calls silently landed on the domain root (S3 in
-// production) and login always failed. Every admin API call must be built
-// from router.basePath.
+// production) and login always failed. Every admin API call must go through
+// apiUrl().
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import AdminPage from "../pages/admin";
 
 const BASE_PATH = "/gallery";
-
-vi.mock("next/router", () => ({
-  useRouter: () => ({
-    basePath: BASE_PATH,
-    query: {},
-    push: vi.fn(),
-    asPath: "/admin",
-    route: "/admin",
-  }),
-}));
-
-import AdminPage from "../pages/admin";
 
 // This jsdom setup ships no localStorage, and the page reads its auth session
 // from it on mount — a minimal in-memory stand-in keeps both sides working.
